@@ -1,0 +1,324 @@
+{
+  "uuid": "d1f08c58f40ca43d4b3643b718316611",
+  "path": "Offline/ESP32_CAM",
+  "name": "ESP32_CAM",
+  "content": "",
+  "created_at": "2025-09-22 18:31:40",
+  "updated_at": "2025-10-21 09:55:48",
+  "stick": "",
+  "documents": [
+    {
+      "uuid": "f64f1b09fb00fccef54178c7be2e1a5a",
+      "title": "Sheet_1",
+      "description": "",
+      "docType": "1",
+      "master": "",
+      "thumb": "/images/thumb-default.png",
+      "components": {
+        "696551055f844bb69424ac0aa0910cb5": 3,
+        "3ec77201bbcd4ecd8722658d581a4e60": 2,
+        "3b5e57fb4b714f328eff40498a8ac2e3": 1,
+        "8cb0931e7aee4571ab281a4f2e7b6e80": 1,
+        "da85efb77378462aaaa3d5ff7db1c1dd": 1,
+        "3f2c35c97492446d90da118fd8fa8ae0": 1,
+        "2136fccdbd134a5a9a82366e6666fe20": 1,
+        "3721972c581d4f99b226effb1db7a790": 3,
+        "8db18757934f4353bcddfd5544fffc9f": 1
+      },
+      "BOM": [
+        [
+          "Value",
+          "Quantity",
+          "Package",
+          "Components",
+          "CustomPara"
+        ],
+        [
+          "BUZZER-12X9",
+          1,
+          "BUZ-TH_BD12.0-P7.60-D0.6-FD",
+          "BUZZER",
+          {
+            "Manufacturer Part": "buzzer-12X9",
+            "Manufacturer": "null",
+            "Supplier": "LCSC",
+            "Supplier Part": "C9900016920"
+          }
+        ],
+        [
+          "1N4007",
+          1,
+          "DO-41_BD2.4-L4.7-P8.70-D0.9-RD",
+          "D1",
+          {
+            "Manufacturer Part": "1N4007",
+            "Manufacturer": "SEMTECH",
+            "Supplier": "LCSC",
+            "Supplier Part": "C106903"
+          }
+        ],
+        [
+          "VIN GND",
+          1,
+          "HDR-F-2.54_1X2",
+          "IN",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C49661"
+          }
+        ],
+        [
+          "LED-TH-3mm_R",
+          3,
+          "LED-TH_BD3.0_RED",
+          "LED1,LED2,LED3",
+          {
+            "Manufacturer Part": "204-10SDRD/S530-A3-L",
+            "Manufacturer": "EVERLIGHT(台湾亿光)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C84774"
+          }
+        ],
+        [
+          "VOLTAGE REGULATOR",
+          1,
+          "HDR-F-2.54_1X2",
+          "OUT",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C49661"
+          }
+        ],
+        [
+          "POWER IN",
+          1,
+          "CONN-TH_2P-P5.00",
+          "P1",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "1kΩ",
+          3,
+          "RES-TH_BD2.7-L6.2-P10.20-D0.4",
+          "R1,R2,R3",
+          {
+            "Manufacturer Part": "MF1/4W-1K±1%-OT26",
+            "Manufacturer": "VO(翔胜)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C2903261"
+          }
+        ],
+        [
+          "ESP32-CAM",
+          1,
+          "COMM-TH_16P-L40.0-W27.0-P2.54_ESP32-CAM",
+          "U1",
+          {
+            "Manufacturer Part": "ESP32-CAM",
+            "Manufacturer": "Ai-Thinker(安信可)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C277946"
+          }
+        ],
+        [
+          "PIR",
+          1,
+          "HDR-F-2.54-03",
+          "U2",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "SS-12D00-G3",
+          1,
+          "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
+          "U4",
+          {
+            "Manufacturer Part": "SS-12D00-G3",
+            "Manufacturer": "SOFNG(硕方)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C22355741"
+          }
+        ]
+      ],
+      "updateTime": 1759106175,
+      "createTime": 1758546100,
+      "histories": [],
+      "created_at": "2025-09-22 18:31:40",
+      "updated_at": "2025-09-29 06:06:15"
+    },
+    {
+      "uuid": "bda34c4a47b04549cfe0b2889a6080f7",
+      "puuid": "d1f08c58f40ca43d4b3643b718316611",
+      "title": "PCB_ESP32_CAM",
+      "filename": "PCB_ESP32_CAM.json",
+      "description": "",
+      "docType": "3",
+      "master": "",
+      "thumb": "/images/thumb-default.png",
+      "components": {
+        "4937126739894c52921de221c4760bbc": 1,
+        "c2803222ad4b48fb94db0de548a6280a": 1,
+        "36b1306a115341f4b4d9407fb34974e0": 2,
+        "bec79a4ea65a4f65ba290a03b598a762": 3,
+        "be1b3456245c4373bfecde52b7e1b1d6": 1,
+        "02e9a7a961db4476b473a93445dcc24e": 3,
+        "22f9cd345fd646449a019b7bb972aa50": 1,
+        "8fa852f03d0248439fb33566e909e151": 1,
+        "e7c3a698aedc482793126fb388911f83": 1
+      },
+      "BOM": [
+        [
+          "Value",
+          "Quantity",
+          "Package",
+          "Components",
+          "CustomPara"
+        ],
+        [
+          "BUZZER-12X9",
+          1,
+          "BUZ-TH_BD12.0-P7.60-D0.6-FD",
+          "BUZZER",
+          {
+            "Manufacturer Part": "buzzer-12X9",
+            "Manufacturer": "null",
+            "Supplier": "LCSC",
+            "Supplier Part": "C9900016920"
+          }
+        ],
+        [
+          "1N4007",
+          1,
+          "DO-41_BD2.4-L4.7-P8.70-D0.9-RD",
+          "D1",
+          {
+            "Manufacturer Part": "1N4007",
+            "Manufacturer": "SEMTECH",
+            "Supplier": "LCSC",
+            "Supplier Part": "C106903"
+          }
+        ],
+        [
+          "VIN GND",
+          1,
+          "HDR-F-2.54_1X2",
+          "IN",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C49661"
+          }
+        ],
+        [
+          "VOLTAGE REGULATOR",
+          1,
+          "HDR-F-2.54_1X2",
+          "OUT",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": "C49661"
+          }
+        ],
+        [
+          "LED-TH-3mm_R",
+          3,
+          "LED-TH_BD3.0_RED",
+          "LED1,LED2,LED3",
+          {
+            "Manufacturer Part": "204-10SDRD/S530-A3-L",
+            "Manufacturer": "EVERLIGHT(台湾亿光)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C84774"
+          }
+        ],
+        [
+          "POWER IN",
+          1,
+          "CONN-TH_2P-P5.00",
+          "P1",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "LCSC",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "1kΩ",
+          3,
+          "RES-TH_BD2.7-L6.2-P10.20-D0.4",
+          "R1,R2,R3",
+          {
+            "Manufacturer Part": "MF1/4W-1K±1%-OT26",
+            "Manufacturer": "VO(翔胜)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C2903261"
+          }
+        ],
+        [
+          "ESP32-CAM",
+          1,
+          "COMM-TH_16P-L40.0-W27.0-P2.54_ESP32-CAM",
+          "ESP32-CAM",
+          {
+            "Manufacturer Part": "ESP32-CAM",
+            "Manufacturer": "Ai-Thinker(安信可)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C277946"
+          }
+        ],
+        [
+          "PIR",
+          1,
+          "HDR-F-2.54-03",
+          "U2",
+          {
+            "Manufacturer Part": "",
+            "Manufacturer": "",
+            "Supplier": "",
+            "Supplier Part": ""
+          }
+        ],
+        [
+          "SS-12D00-G3",
+          1,
+          "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
+          "U4",
+          {
+            "Manufacturer Part": "SS-12D00-G3",
+            "Manufacturer": "SOFNG(硕方)",
+            "Supplier": "LCSC",
+            "Supplier Part": "C22355741"
+          }
+        ]
+      ],
+      "updateTime": 1761020748,
+      "createTime": 1759102400,
+      "histories": [],
+      "created_at": "2025-09-29 05:03:20",
+      "updated_at": "2025-10-21 09:55:48"
+    }
+  ],
+  "sort": [],
+  "title": "ESP32_CAM",
+  "foldername": "ESP32_CAM",
+  "schfilename": "ESP32_CAM.json",
+  "schfilemtime": 1759106175421
+}
