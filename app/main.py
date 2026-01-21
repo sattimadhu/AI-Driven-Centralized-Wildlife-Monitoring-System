@@ -7,6 +7,10 @@ import firebase
 from twilio.rest import Client
 from collections import Counter
 from dotenv import load_dotenv
+import requests
+import glob
+import os
+import time
 load_dotenv()
 os.makedirs('downloads', exist_ok=True)
 
@@ -16,6 +20,10 @@ TWILIO_ACCOUNT_SID = os.getenv('ACCOUNT_SID')
 TWILIO_AUTH_TOKEN = os.getenv('AUTH_TOKEN')
 TO_NUMBER = "+917382287989"
 FROM_NUMBER = "+13418991392"
+TOKEN= os.getenv('BOT_API')
+CHAT_ID=os.getenv('USER_ID')
+FOLDER_PATH = "downloads"
+IMAGE_EXTENSIONS = ['*.png', '*.jpg', '*.jpeg']
 
 class FirebaseHandler:
     def __init__(self):
@@ -48,7 +56,7 @@ class FirebaseHandler:
         print("Image deleted from Firebase.\n")
 
 class YOLODetector:
-    def __init__(self, model_path="models/best.pt"):
+    def __init__(self, model_path="models/HumanBirdsModel.pt"):
         self.model = YOLO(model_path)
 
     def detect(self, image_path):
@@ -83,7 +91,17 @@ class AlertSystem:
             twiml=f'<Response><Say voice="man">{message_text}</Say></Response>'
         )
         print(f"Voice call triggered, SID: {call.sid}")
+    def send_telegram_message(self, text):
+        """Sends a text-only message to Telegram"""
+        url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
+        data = {'chat_id': CHAT_ID, 'text': text}
+        requests.post(url, data=data)
 
+    def send_telegram_photo(self, image_path):
+        """Sends an image to Telegram"""
+        url = f"https://api.telegram.org/bot{TOKEN}/sendPhoto"
+        with open(image_path, 'rb') as img:
+            requests.post(url, files={'photo': img}, data={'chat_id': CHAT_ID})
 class AnimalDetectionApp:
     def __init__(self):
         self.firebase = FirebaseHandler()
@@ -95,6 +113,7 @@ class AnimalDetectionApp:
             camera_list = self.firebase.get_camera_folders()
 
             all_detections = {}
+            annotated_images = []
 
             for cam in camera_list:
                 local_file, blob = self.firebase.download_image(cam)
@@ -102,33 +121,57 @@ class AnimalDetectionApp:
                     detected_animals, annotated_image = self.detector.detect(local_file)
                     if detected_animals:
                         print(f"[{cam}] Detected animals: {detected_animals}")
-
+                        
+                        # Save annotated image
                         alert_image_path = os.path.join(LOCAL_DOWNLOAD_DIR, f"{cam}_alert.jpg")
                         cv2.imwrite(alert_image_path, annotated_image)
-
+                        annotated_images.append(alert_image_path)
+                        
+                        # Store detections
                         all_detections[cam] = detected_animals
                     else:
                         print(f"[{cam}] No objects detected.")
-                    self.firebase.delete_blob(blob)
+                    
+                    # Clean up original downloaded image
+                    os.remove(local_file)
+                    if blob:
+                        self.firebase.delete_blob(blob)
 
+            # Send alerts if any detections were found
             if all_detections:
-                try:
-                    full_message = []
-                    for cam, animals in all_detections.items():
-                        counts = Counter(animals)
-                        formatted = []
-                        for animal, count in counts.items():
-                            name = animal if count == 1 else f"{animal}s"
-                            formatted.append(f"{count} {name}")
-                        full_message.append(f"{cam}: {', '.join(formatted)}")
+                # Send Telegram alerts
+                summary_text = f"Alert! Animals detected in {len(all_detections)} camera(s):\n"
+                for cam, animals in all_detections.items():
+                    counts = Counter(animals)
+                    formatted = []
+                    for animal, count in counts.items():
+                        name = animal if count == 1 else f"{animal}s"
+                        formatted.append(f"{count} {name}")
+                    summary_text += f"{cam}: {', '.join(formatted)}\n"
+                
+                # Send text message
+                self.alert.send_telegram_message(summary_text)
+                
+                # Send annotated images
+                for image_path in annotated_images:
+                    self.alert.send_telegram_photo(image_path)
+                    time.sleep(1)
+                
+                # Make voice call for all cameras
+                all_animals = []
+                for animals in all_detections.values():
+                    all_animals.extend(animals)
+                
+                # Use the first camera name for call or a generic name
+                first_cam = list(all_detections.keys())[0] if all_detections else "Security Camera"
+                self.alert.make_call(all_animals, first_cam)
+                
+                # Clean up annotated images
+                for image_path in annotated_images:
+                    if os.path.exists(image_path):
+                        os.remove(image_path)
 
-                    final_message = " | ".join(full_message)
-                    self.alert.make_call([final_message], "Multiple Cameras")
-                except Exception as e:
-                    print("Only Verified members")
-
-            #time.sleep(2)
-
+            time.sleep(2)
 if __name__ == "__main__":
     app = AnimalDetectionApp()
     app.run()
